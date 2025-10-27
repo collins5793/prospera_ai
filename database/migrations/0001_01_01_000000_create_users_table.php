@@ -14,9 +14,22 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('username');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('phone_number');
+            $table->foreignId('robot_id')->nullable()->constrained('robots')->nullOnDelete();
+            $table->decimal('investissement_balance', 15, 2)->default(0);
+            $table->decimal('previous_investissement_balance', 15, 2)->default(0);
+            $table->decimal('balance', 15, 2)->default(0);
+            $table->string('referral_code', 6)->unique();
+            $table->string('invitation_code')->nullable();
+            $table->foreignId('parrain_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('last_mining_time')->nullable();
+            $table->timestamp('last_quantification')->nullable();
+            $table->integer('quantifications_restantes')->default(0);
+            $table->timestamp('email_verified_at')->nullable();
+            $table->timestamp('Expire_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
