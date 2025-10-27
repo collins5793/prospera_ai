@@ -18,11 +18,13 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'username','email','password','phone_number','robot_id',
+        'investissement_balance','previous_investissement_balance','balance',
+        'referral_code','invitation_code','parrain_id','last_mining_time',
+        'last_quantification','quantifications_restantes','Expire_at'
     ];
 
+    
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -45,4 +47,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function robot() { return $this->belongsTo(Robot::class); }
+
+    public function parrain() { return $this->belongsTo(User::class,'parrain_id'); }
+
 }
